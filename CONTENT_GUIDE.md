@@ -108,6 +108,13 @@ When adding another platform, also extend `SocialPlatform` and update
 `BrandIcon` in `src/components/icons/BrandIcons.tsx` so the correct icon is
 shown.
 
+## Add a profile photo
+
+Save a square, optimized portrait as
+`public/images/profile-photo.webp` (create `public/images/` if it does not
+exist). The home page loads it from `/images/profile-photo.webp`; if the file
+is missing or cannot load, it displays an initials placeholder instead.
+
 ## Replace the resume
 
 Put the updated PDF at:

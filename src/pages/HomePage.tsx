@@ -565,6 +565,52 @@ function EducationBento() {
   )
 }
 
+function ProfilePortrait() {
+  const [imageFailed, setImageFailed] = useState(false)
+
+  return (
+    <div className="relative mx-auto w-full max-w-[18rem]">
+      <div
+        aria-hidden="true"
+        className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-blue-400/20 via-indigo-400/10 to-transparent blur-2xl"
+      />
+      <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-900/70 shadow-[0_24px_80px_rgba(0,0,0,0.42)]">
+        {!imageFailed ? (
+          <img
+            src="/images/profile-photo.png"
+            alt={`Portrait of ${profile.name}`}
+            width={512}
+            height={512}
+            loading="eager"
+            onError={() => setImageFailed(true)}
+            className="absolute inset-0 size-full object-cover"
+          />
+        ) : (
+          <div
+            role="img"
+            aria-label={`Profile photo placeholder for ${profile.name}`}
+            className="absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_30%,rgba(59,130,246,0.22),transparent_58%),linear-gradient(145deg,#181a25,#09090b)]"
+          >
+            <span className="font-serif text-7xl tracking-tight text-white/90">
+              SGV
+            </span>
+            <span className="mt-3 text-[10px] tracking-[0.2em] text-zinc-500 uppercase">
+              Profile photo
+            </span>
+          </div>
+        )}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-white/[0.04]"
+        />
+        <p className="absolute bottom-4 left-5 text-xs font-medium tracking-wide text-white/80">
+          {profile.name}
+        </p>
+      </div>
+    </div>
+  )
+}
+
 export function HomePage() {
   return (
     <>
@@ -579,63 +625,66 @@ export function HomePage() {
             aria-hidden="true"
             className="pointer-events-none absolute -top-20 left-[12%] -z-10 size-[min(76vw,38rem)] rounded-full bg-blue-500/[0.12] blur-[120px]"
           />
-          <div className="max-w-4xl">
-            <div className="mb-6 inline-flex min-h-8 items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-400/[0.07] px-3 py-1 text-xs text-emerald-100/90">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full rounded-full bg-emerald-300 opacity-60 motion-safe:animate-ping" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-300" />
-              </span>
-              Available for AI/ML &amp; Full-Stack Roles
-            </div>
-            <p className="mb-5 flex items-center gap-2 text-sm text-zinc-400">
-              <MapPin className="size-4 text-blue-300" aria-hidden="true" />
-              {profile.location}
-            </p>
-            <h1
-              id="home-heading"
-              className="font-serif text-5xl leading-[1.05] tracking-tight text-white sm:text-7xl"
-            >
-              Building thoughtful
-              <span className="block bg-gradient-to-r from-blue-200 via-blue-300 to-indigo-300 bg-clip-text text-transparent">
-                AI-powered solutions.
-              </span>
-            </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-zinc-300 sm:text-xl">
-              I&apos;m {profile.name}, aspiring AI engineer focused on{' '}
-              {profile.focus}.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link
-                to={{ pathname: '/', hash: '#projects' }}
-                className={`${buttonPrimary} shadow-[0_8px_32px_rgba(37,99,235,0.22)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_36px_rgba(59,130,246,0.35)]`}
+          <div className="grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
+            <div className="max-w-4xl">
+              <div className="mb-6 inline-flex min-h-8 items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-400/[0.07] px-3 py-1 text-xs text-emerald-100/90">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex size-full rounded-full bg-emerald-300 opacity-60 motion-safe:animate-ping" />
+                  <span className="relative inline-flex size-2 rounded-full bg-emerald-300" />
+                </span>
+                Available for AI/ML &amp; Full-Stack Roles
+              </div>
+              <p className="mb-5 flex items-center gap-2 text-sm text-zinc-400">
+                <MapPin className="size-4 text-blue-300" aria-hidden="true" />
+                {profile.location}
+              </p>
+              <h1
+                id="home-heading"
+                className="font-serif text-5xl leading-[1.05] tracking-tight text-white sm:text-7xl"
               >
-                Explore projects
-                <ArrowDownRight className="size-4" aria-hidden="true" />
-              </Link>
-              <a
-                href={`mailto:${profile.email}`}
-                className={`${buttonSecondary} transition duration-200 hover:-translate-y-0.5 hover:border-blue-300/35 hover:shadow-[0_8px_28px_rgba(59,130,246,0.12)]`}
-              >
-                Get in touch
-                <MoveUpRight className="size-4" aria-hidden="true" />
-              </a>
+                Building thoughtful
+                <span className="block bg-gradient-to-r from-blue-200 via-blue-300 to-indigo-300 bg-clip-text text-transparent">
+                  AI-powered solutions.
+                </span>
+              </h1>
+              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-zinc-300 sm:text-xl">
+                I&apos;m {profile.name}, aspiring AI engineer focused on{' '}
+                {profile.focus}.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Link
+                  to={{ pathname: '/', hash: '#projects' }}
+                  className={`${buttonPrimary} shadow-[0_8px_32px_rgba(37,99,235,0.22)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_36px_rgba(59,130,246,0.35)]`}
+                >
+                  Explore projects
+                  <ArrowDownRight className="size-4" aria-hidden="true" />
+                </Link>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className={`${buttonSecondary} transition duration-200 hover:-translate-y-0.5 hover:border-blue-300/35 hover:shadow-[0_8px_28px_rgba(59,130,246,0.12)]`}
+                >
+                  Get in touch
+                  <MoveUpRight className="size-4" aria-hidden="true" />
+                </a>
+              </div>
+              <ul className="mt-10 flex flex-wrap gap-2.5">
+                {socialLinks.map((link) => (
+                  <li key={link.platform}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`inline-flex min-h-10 items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.025] px-3.5 text-sm text-zinc-400 transition duration-200 hover:-translate-y-0.5 hover:border-blue-300/30 hover:bg-blue-400/[0.06] hover:text-white ${focusRing}`}
+                    >
+                      <BrandIcon platform={link.platform} className="size-4" />
+                      {link.platform}
+                      <ArrowUpRight className="size-3" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="mt-10 flex flex-wrap gap-2.5">
-              {socialLinks.map((link) => (
-                <li key={link.platform}>
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`inline-flex min-h-10 items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.025] px-3.5 text-sm text-zinc-400 transition duration-200 hover:-translate-y-0.5 hover:border-blue-300/30 hover:bg-blue-400/[0.06] hover:text-white ${focusRing}`}
-                  >
-                    <BrandIcon platform={link.platform} className="size-4" />
-                    {link.platform}
-                    <ArrowUpRight className="size-3" aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <ProfilePortrait />
           </div>
           <a
             href="#about"
