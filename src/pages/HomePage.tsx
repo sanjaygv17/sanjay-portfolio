@@ -12,7 +12,6 @@ import { formatPeriod } from '../lib/format.ts'
 import { BrandIcon } from '../components/icons/BrandIcons.tsx'
 import { Footer } from '../components/layout/Footer.tsx'
 import { Navbar } from '../components/layout/Navbar.tsx'
-import { ProjectVisual } from '../components/projects/ProjectVisual.tsx'
 import { Badge } from '../components/ui/Badge.tsx'
 import { Section } from '../components/ui/Section.tsx'
 import { SectionHeading } from '../components/ui/SectionHeading.tsx'
@@ -124,12 +123,7 @@ export function HomePage() {
                 key={project.slug}
                 className={`${panel} overflow-hidden p-4 sm:p-5`}
               >
-                <ProjectVisual
-                  title={project.title}
-                  category={project.category}
-                  image={project.images[0]}
-                  className="h-52"
-                />
+               
                 <div className="px-1 pb-1 pt-5">
                   <div className="flex flex-wrap gap-2">
                     <Badge tone="accent">{project.category}</Badge>
@@ -143,11 +137,7 @@ export function HomePage() {
                       {formatPeriod(project.period)}
                     </p>
                   ) : null}
-                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-zinc-400">
-                    {project.description ??
-                      project.features[0] ??
-                      'Project details and implementation notes.'}
-                  </p>
+                 
                   <div className="mt-4 flex flex-wrap gap-2">
                     {project.technologies.slice(0, 4).map((technology) => (
                       <Badge key={technology}>{technology}</Badge>

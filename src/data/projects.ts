@@ -1,6 +1,6 @@
 import type { Project } from '../types/portfolio.ts'
 
-export const projects = [
+export const projects: readonly Project[] = [
   {
     slug: 'smart-inventory-management-system',
     title: 'Smart Inventory Management System Using AI',
@@ -117,4 +117,4 @@ export const projects = [
     liveDemoUrl: undefined,
     myContribution: undefined,
   },
-] as const satisfies readonly Project[]
+]
