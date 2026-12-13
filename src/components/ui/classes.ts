@@ -5,4 +5,5 @@ export const buttonPrimary = `inline-flex min-h-11 items-center justify-center g
 
 export const buttonSecondary = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-zinc-100 transition-colors hover:border-white/30 hover:bg-white/[0.08] ${focusRing}`
 
-export const panel = 'rounded-2xl border border-white/[0.08] bg-panel'
+export const panel =
+  'rounded-2xl border border-white/10 bg-zinc-900/50 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-md'
